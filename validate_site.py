@@ -17,12 +17,12 @@ class Page(HTMLParser):
             if v and not v.startswith(('https:','http:','#')):self.links.append(v.split('#')[0].split('?')[0])
     def handle_endtag(self,tag):
         if tag=='nav':self.in_nav=False
-pages=sorted(Path('.').glob('*.html'));assert len(pages)==9
+pages=sorted(Path('.').glob('*.html'));assert len(pages)==11
 reference=None
 for p in pages:
     h=Page();h.feed(p.read_text());assert h.current==[p.name],p
     if reference is None:reference=h.nav
-    assert h.nav==reference and len(h.nav)==9,p
+    assert h.nav==reference and len(h.nav)==11,p
     for link in h.links:
         if link=='data/research-summary.json':continue
         assert Path(link).is_file(),(p,link)
@@ -36,4 +36,4 @@ for c in catalog:
     for f in d['frames']:
         if 'thumbnail' in f:assert (p.parent/f['thumbnail']).is_file()
         for name in f['layers'].values():assert (p.parent/name).is_file()
-print('Validated nine pages, identical navigation, links, 48 benchmark records and published assets')
+print('Validated eleven pages, identical navigation, links, 48 benchmark records and published assets')
