@@ -102,3 +102,6 @@ body{min-height:100vh;display:flex;flex-direction:column}main{width:100%;flex:1}
 @media(max-width:650px){.site-header nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px}.site-header nav a{font-size:11px;padding:8px 4px}}
 
 #pixel-panel{margin-top:12px;padding:16px}#pixel-panel[hidden]{display:none}.pixel-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.pixel-metrics>div{background:#0b1018;border:1px solid var(--line);border-radius:5px;padding:8px}.pixel-metrics strong,.pixel-metrics small{display:block}.pixel-metrics strong{color:var(--amber);font-size:15px;font-variant-numeric:tabular-nums}.pixel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:12px}.pixel-grid h4{font-size:12px;margin:5px 0;color:var(--muted)}.pixel-grid canvas{width:100%;height:auto;display:block;background:#090c12;border:1px solid var(--line);image-rendering:pixelated}.pixel-grid>div{min-width:0}@media(max-width:800px){.pixel-grid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.pixel-grid{grid-template-columns:1fr}}
+
+/* Homepage demonstration: preserve an approachable image-first scale. */
+#laboratory .lab{max-width:850px;margin-inline:auto}#laboratory .view{cursor:default;touch-action:auto}#laboratory #explain{max-width:850px;margin-inline:auto;color:var(--muted)}
