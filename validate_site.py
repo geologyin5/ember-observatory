@@ -17,12 +17,12 @@ class Page(HTMLParser):
             if v and not v.startswith(('https:','http:','#')):self.links.append(v.split('#')[0].split('?')[0])
     def handle_endtag(self,tag):
         if tag=='nav':self.in_nav=False
-pages=sorted(Path('.').glob('*.html'));assert len(pages)==11
+pages=sorted(Path('.').glob('*.html'));assert len(pages)==12
 reference=None
 for p in pages:
     h=Page();h.feed(p.read_text());assert h.current==[p.name],p
     if reference is None:reference=h.nav
-    assert h.nav==reference and len(h.nav)==11,p
+    assert h.nav==reference and len(h.nav)==12,p
     for link in h.links:
         if link=='data/research-summary.json':continue
         assert Path(link).is_file(),(p,link)
@@ -36,4 +36,15 @@ for c in catalog:
     for f in d['frames']:
         if 'thumbnail' in f:assert (p.parent/f['thumbnail']).is_file()
         for name in f['layers'].values():assert (p.parent/name).is_file()
-print('Validated eleven pages, identical navigation, links, 48 benchmark records and published assets')
+print('Validated twelve pages, identical navigation, links, 48 benchmark records and published assets')
+
+evo=json.loads(Path('data/evolution.json').read_text())
+assert len(evo['cases'])==48
+assert {c['id'] for c in evo['cases']}=={r['id'] for r in records}
+for c in evo['cases']:
+    r=next(r for r in records if r['id']==c['id'])
+    assert c['baseline']==r['baseline'] and c['reference_gate']==r['reference_gate'] and c['stages']==r['stages']
+for a in evo['arms']:
+    assert 6+len(a['gains'])-len(a['losses'])==a['measured']
+    assert set(a['gains']+a['losses'])<={c['id'] for c in evo['cases']}
+print('Validated evolution case provenance and paired counts')
