@@ -1,43 +1,40 @@
 "use strict";
 (async()=>{
- const root=document.getElementById("real-lab");if(!root)return;
- const base="data/cases/recovered-example-01/";
- try{
- const response=await fetch(base+"summary.json",{cache:"no-cache"});if(!response.ok)throw Error("No published case");
- const d=await response.json();if(d.schema!==1||!Array.isArray(d.frames)||!d.frames.length)throw Error("Invalid case schema");
- const $=id=>document.getElementById(id);
- $("real-status").textContent=d.title+" · "+d.version+" · "+d.id;
- $("real-controls").hidden=false;$("real-panels").hidden=false;
- $("real-frame").max=d.frames.length-1;
- $("real-credit").textContent=d.credit+" — "+d.notes;
- $("real-stats").textContent="Stack response: "+d.stack_score.toFixed(2)+" · Native support: "+d.support+" · Withheld reference corroboration: "+(d.future_reference_corroborated?"yes":"no");
- const layerNames={raw:"Exposure-normalized FITS preview",background:"Search-window median background",signed:"Signed matched-filter response (−6 to +6)",mask:"Search-window valid response mask",residual:"Native leave-one-out median residual",future:"Fixed-prefix prospective response"};
- let generation=0,timer=null;
- function marker(ctx,x,y,color,kind){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();if(kind==="square"){ctx.rect(x-9,y-9,18,18)}else{ctx.arc(x,y,8,0,Math.PI*2)}ctx.stroke()}
- async function draw(canvas,url,frame,overlay,token){
-   const img=new Image();img.src=base+url;await img.decode();if(token!==generation)return;
-   canvas.width=d.width;canvas.height=d.height;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,d.width,d.height);
-   if(!overlay)return;
-   for(const [kind,color,shape] of [["model","#ffb269","square"],["measured","#63f7bc","circle"],["reference","#b5a1ff","square"]]){
-     if(kind==="reference"&&!$("real-reference").checked)continue;
-     for(const p of d[kind]||[])if(p.frame===frame)marker(ctx,p.x,p.y,color,shape)
-   }
-   for(const p of d.forecast||[])if(p.frame===frame){
-     if(p.predicted)marker(ctx,...p.predicted,"#ffb269","square");
-     if(p.measured&&p.hit)marker(ctx,...p.measured,"#63f7bc","circle");
-   }
- }
- async function render(){
-   const token=++generation,i=+$("real-frame").value,f=d.frames[i],select=$("real-layer"),old=select.value;
-   select.replaceChildren(...Object.keys(f.layers).map(k=>new Option(layerNames[k]||k,k)));
-   select.value=Object.hasOwn(f.layers,old)?old:(f.withheld?"future":"raw");
-   $("real-number").textContent=(i+1)+" / "+d.frames.length+" · "+f.utc+" · "+(f.withheld?"Withheld exposure":"Detection prefix");
-   $("real-layer-title").textContent=layerNames[select.value];
-   try{await Promise.all([draw($("real-raw"),f.layers.raw,i,false,token),draw($("real-processed"),f.layers[select.value],i,$("real-overlay").checked,token)]);}
-   catch(e){if(token===generation)$("real-number").textContent+=" · image load failed";}
- }
- for(const id of ["real-frame","real-layer","real-overlay","real-reference"])$(id).addEventListener("input",render);
- $("real-play").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;$("real-play").textContent="Play"}else{timer=setInterval(()=>{$("real-frame").value=(+$("real-frame").value+1)%d.frames.length;render()},850);$("real-play").textContent="Pause"}});
- await render();
- }catch(e){document.getElementById("real-status").textContent="Real observation assets are not published yet. The synthetic teaching demonstration remains available below."}
+const $=id=>document.getElementById(id),names={raw:"Exposure-normalized FITS preview",background:"Search-window median background",signed:"Signed matched-filter response (−6 to +6)",mask:"Search-window valid response mask",residual:"Native leave-one-out median residual",future:"Fixed-prefix prospective response"};
+let d=null,base="",generation=0,loadToken=0,timer=null,center=null,following=false;const cache=new Map(),canvases=[$("real-raw"),$("real-processed")];
+const fixed=v=>Number.isFinite(v)?v.toFixed(2):"—",xy=p=>p?fixed(p.x)+", "+fixed(p.y):"—";
+function stop(){if(timer)clearInterval(timer);timer=null;$("real-play").textContent="Play"}
+function point(kind,i){return (d[kind]||[]).find(p=>p.frame===i)}
+function forecast(i){return (d.forecast||[]).find(p=>p.frame===i)}
+function candidate(i){const p=point("measured",i)||point("model",i);return p?[p.x,p.y]:forecast(i)?.predicted||($("real-reference").checked&&point("reference",i)?[point("reference",i).x,point("reference",i).y]:null)}
+function crop(){const z=+$("zoom").value,w=d.width/z,h=d.height/z,c=center||[d.width/2,d.height/2];return [Math.max(0,Math.min(d.width-w,c[0]-w/2)),Math.max(0,Math.min(d.height-h,c[1]-h/2)),w,h]}
+function image(url){if(!cache.has(url)){const img=new Image();img.src=url;cache.set(url,img.decode().then(()=>img).catch(e=>{cache.delete(url);throw e}));if(cache.size>24)cache.delete(cache.keys().next().value)}return cache.get(url)}
+async function draw(canvas,url,i,overlay,token){
+const img=await image(base+url);if(token!==generation)return;
+canvas.width=d.width;canvas.height=d.height;const ctx=canvas.getContext("2d"),[x,y,w,h]=crop(),sx=d.width/w,sy=d.height/h;
+ctx.filter="contrast("+$("contrast").value+") brightness("+$("brightness").value+")";ctx.imageSmoothingEnabled=false;ctx.drawImage(img,x,y,w,h,0,0,d.width,d.height);ctx.filter="none";
+if(!overlay)return;
+function mark(p,color,square){if(!p)return;const a=(p[0]-x)*sx,b=(p[1]-y)*sy;ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();if(square)ctx.rect(a-9,b-9,18,18);else ctx.arc(a,b,8,0,Math.PI*2);ctx.stroke()}
+for(const [kind,color,square] of [["model","#ffb269",true],["measured","#63f7bc",false],["reference","#b5a1ff",true]]){if(kind==="reference"&&!$("real-reference").checked)continue;const p=point(kind,i);if(p)mark([p.x,p.y],color,square)}
+const q=forecast(i);if(q){mark(q.predicted,"#ffb269",true);mark(q.measured,q.hit?"#63f7bc":"#ff7373",false)}
+}
+function opts(select,layers,fallback){const old=select.value;select.replaceChildren(...Object.keys(layers).map(k=>new Option(names[k]||k,k)));select.value=Object.hasOwn(layers,old)?old:fallback}
+function elapsed(i){return (Date.parse(d.frames[i].utc)-Date.parse(d.frames[0].utc))/60000}
+function chart(i){
+const c=$("real-chart"),ctx=c.getContext("2d");ctx.fillStyle="#090c12";ctx.fillRect(0,0,c.width,c.height);ctx.font="15px system-ui";const model=d.model||[],measured=d.measured||[],future=d.forecast||[],pred=future.filter(p=>p.predicted).map(p=>({frame:p.frame,x:p.predicted[0],y:p.predicted[1]})),hit=future.filter(p=>p.hit&&p.measured).map(p=>({frame:p.frame,x:p.measured[0],y:p.measured[1]})),miss=future.filter(p=>!p.hit&&p.measured).map(p=>({frame:p.frame,x:p.measured[0],y:p.measured[1]})),all=[...model,...measured,...pred,...hit,...miss],total=Math.max(1,elapsed(d.frames.length-1));if(!all.length){ctx.fillStyle="#aab5c3";ctx.fillText("No detector trajectory available",30,40);return}
+for(const [j,key] of ["x","y"].entries()){const l=66+j*500,r=l+400,t=40,b=278,vals=all.map(p=>p[key]),lo=Math.min(...vals)-5,hi=Math.max(...vals)+5,X=f=>l+elapsed(f)/total*(r-l),Y=v=>b-(v-lo)/(hi-lo)*(b-t);ctx.strokeStyle="#405065";ctx.strokeRect(l,t,r-l,b-t);ctx.fillStyle="#aab5c3";ctx.fillText(key.toUpperCase()+" position (px)",l,25);ctx.fillText(fixed(hi),l-60,t+5);ctx.fillText(fixed(lo),l-60,b);ctx.fillText("0 min",l,b+24);ctx.fillText(total.toFixed(0)+" min",r-60,b+24);ctx.strokeStyle="#77889c";ctx.beginPath();ctx.moveTo(X(i),t);ctx.lineTo(X(i),b);ctx.stroke();for(const [series,color,line] of [[model,"#ffb269",true],[measured,"#63f7bc",true],[pred,"#ffb269",false],[hit,"#63f7bc",false],[miss,"#ff7373",false]]){ctx.strokeStyle=color;ctx.fillStyle=color;if(line){ctx.beginPath();series.forEach((p,k)=>k?ctx.lineTo(X(p.frame),Y(p[key])):ctx.moveTo(X(p.frame),Y(p[key])));ctx.stroke()}for(const p of series){ctx.beginPath();ctx.arc(X(p.frame),Y(p[key]),4,0,Math.PI*2);ctx.fill()}}}
+}
+function details(i){const p=point("measured",i),m=point("model",i),q=forecast(i),ref=point("reference",i),f=d.frames[i];let msg="Modeled position: "+xy(m)+" · Native measurement: "+xy(p);if(p&&m)msg+=" · Separation: "+fixed(Math.hypot(p.x-m.x,p.y-m.y))+" px";if($("real-reference").checked&&ref)msg+=" · Reference: "+xy(ref);if(q)msg+=" · Forecast: "+(q.predicted?.map(fixed).join(", ")||"—")+" · Peak: "+(q.measured?.map(fixed).join(", ")||"—")+" · Withheld gate: "+(q.hit?"passed":"not passed");$("real-detail").textContent=msg;$("real-provenance").textContent=f.file+" · SHA-256: "+f.sha256;const items=[["Selected search window",f.layers.signed?"Included":"Not included"],["Native measurement",p?"Retained":"No retained point"],["Withheld response gate",q?(q.hit?"Passed":"Not passed"):"Not applicable"]];$("real-gates").replaceChildren(...items.map(([k,v])=>{const e=document.createElement("div");e.className="card";const a=document.createElement("small"),b=document.createElement("div");a.textContent=k;b.textContent=v;e.append(a,b);return e}));chart(i)}
+function rows(){let prev=null;return d.frames.map((f,i)=>{const p=point("measured",i),m=point("model",i),q=forecast(i);let speed=null;if(p&&prev)speed=Math.hypot(p.x-prev.x,p.y-prev.y)/((elapsed(i)-elapsed(prev.frame))/60);if(p)prev=p;return [i+1,f.utc,f.file,m?.x??"",m?.y??"",p?.x??"",p?.y??"",q?.predicted?.[0]??"",q?.predicted?.[1]??"",q?.measured?.[0]??"",q?.measured?.[1]??"",q?(q.hit?"passed":"not passed"):"",speed??""]})}
+const headings=["Exposure","UTC","FITS file","Model x","Model y","Native x","Native y","Forecast x","Forecast y","Peak x","Peak y","Withheld gate","Speed px/h"];
+function table(){const t=document.createElement("table"),h=t.createTHead().insertRow();for(const x of headings){const th=document.createElement("th");th.textContent=x;h.append(th)}const body=t.createTBody();for(const [i,data] of rows().entries()){const tr=body.insertRow();tr.tabIndex=0;for(const x of data)tr.insertCell().textContent=typeof x==="number"?fixed(x):x||"—";const go=()=>{$("real-frame").value=i;render()};tr.addEventListener("click",go);tr.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}$("real-table").replaceChildren(t)}
+async function render(){if(!d)return;const token=++generation,i=+$("real-frame").value,f=d.frames[i];if(following){const p=candidate(i);if(p)center=p}opts($("real-left"),f.layers,"raw");opts($("real-layer"),f.layers,f.withheld?"future":f.layers.signed?"signed":"residual");$("zoom-out").value=$("zoom").value+"×";$("real-number").textContent=(i+1)+" / "+d.frames.length+" · "+f.utc+" · "+(f.withheld?"Withheld exposure":"Detection prefix");$("real-left-title").textContent=names[$("real-left").value];$("real-layer-title").textContent=names[$("real-layer").value];details(i);try{await Promise.all(canvases.map((c,j)=>draw(c,f.layers[$(j?"real-layer":"real-left").value],i,$("real-overlay").checked,token)))}catch(e){if(token===generation)$("real-number").textContent+=" · Image load failed"}}
+async function load(c){stop();const token=++loadToken;++generation;d=null;const url="data/"+c.path;try{const r=await fetch(url);if(!r.ok)throw Error("Missing evidence");const value=await r.json();if(token!==loadToken)return;if(value.schema!==1||!value.frames?.length)throw Error("Invalid case");d=value;base=url.slice(0,url.lastIndexOf("/")+1);center=null;following=false;$("real-frame").max=d.frames.length-1;$("real-frame").value=d.model?.[0]?.frame??0;$("zoom").value=1;$("contrast").value=1;$("brightness").value=1;$("real-left").replaceChildren();$("real-layer").replaceChildren();$("real-status").textContent=d.title+" · "+d.version+" · "+d.id.toUpperCase();$("real-credit").textContent=d.credit+" — "+d.notes;$("real-stats").textContent="Stack response: "+fixed(d.stack_score)+" · Native support: "+d.support+" · Linear fit RMS: "+fixed(d.linear?.rms)+" px · Curved fit RMS: "+fixed(d.curve?.rms)+" px · Withheld reference corroboration: "+(d.future_reference_corroborated?"yes":"no")+" (not independent validation)";$("download-json").href=url;$("source-link").href=d.source_url;$("real-controls").hidden=false;$("real-panels").hidden=false;table();await render()}catch(e){if(token===loadToken){$("real-status").textContent="Could not load reviewed case."; $("real-controls").hidden=true;$("real-panels").hidden=true}}}
+for(const id of ["real-frame","real-left","real-layer","real-overlay","real-reference","zoom","contrast","brightness"])$(id).addEventListener("input",render);
+$("focus").addEventListener("click",()=>{if(!d)return;let i=+$("real-frame").value,p=candidate(i);if(!p){const frame=d.measured?.[0]?.frame??d.model?.[0]?.frame;if(frame!==undefined){$("real-frame").value=frame;p=candidate(frame)}}if(p){center=p;following=true;$("zoom").value=8;render()}});
+$("reset").addEventListener("click",()=>{center=null;following=false;$("zoom").value=1;$("contrast").value=1;$("brightness").value=1;render()});
+for(const c of canvases){let start=null;c.addEventListener("pointerdown",e=>{if(!d)return;c.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,...crop()]});c.addEventListener("pointerup",e=>{if(!start||!d)return;const [px,py,x,y,w,h]=start,b=c.getBoundingClientRect(),dx=e.clientX-px,dy=e.clientY-py;following=false;center=Math.hypot(dx,dy)>4?[x+w/2-dx/b.width*w,y+h/2-dy/b.height*h]:[x+(e.clientX-b.left)/b.width*w,y+(e.clientY-b.top)/b.height*h];start=null;render()});c.addEventListener("pointercancel",()=>{start=null})}
+$("real-play").addEventListener("click",()=>{if(timer){stop();return}if(d){timer=setInterval(()=>{$("real-frame").value=(+$("real-frame").value+1)%d.frames.length;render()},850);$("real-play").textContent="Pause"}});
+$("download-csv").addEventListener("click",()=>{if(!d)return;const quote=x=>'"'+String(x).replace(/"/g,'""')+'"',csv=[headings,...rows()].map(r=>r.map(quote).join(",")).join("\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download=d.id+"-frames.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+try{const r=await fetch("data/cases.json");if(!r.ok)throw Error("catalogue");const c=(await r.json()).cases;if(!c.length)throw Error("empty");const p=$("case-picker");p.replaceChildren(...c.map(x=>new Option(x.title,x.id)));const requested=new URLSearchParams(location.search).get("case");if(c.some(x=>x.id===requested))p.value=requested;p.addEventListener("change",()=>load(c.find(x=>x.id===p.value)));await load(c.find(x=>x.id===p.value))}catch(e){$("real-status").textContent="No published real observation assets could be loaded."}
 })();

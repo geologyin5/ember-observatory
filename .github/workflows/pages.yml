@@ -21,7 +21,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Validate and stage public website
         run: |
-          node --check real.js
+          for f in *.js; do node --check "$f"; done
           python - <<'PY'
           import json,pathlib
           p=pathlib.Path('data/cases/recovered-example-01')
@@ -31,8 +31,9 @@ jobs:
               for x in f['layers'].values():
                   assert (p/x).is_file(), x
           PY
+          python validate_site.py
           mkdir public
-          cp index.html mark.svg real.js public/
+          cp *.html *.js site.css mark.svg public/
           cp -r data public/
       - uses: actions/upload-pages-artifact@v3
         with:

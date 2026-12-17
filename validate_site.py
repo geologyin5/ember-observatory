@@ -1,0 +1,36 @@
+from pathlib import Path
+from html.parser import HTMLParser
+import json
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__();self.ids=set();self.nav=[];self.in_nav=False;self.current=[];self.links=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a:
+            assert a['id'] not in self.ids,a['id'];self.ids.add(a['id'])
+        if tag=='nav':self.in_nav=True
+        if tag=='a' and self.in_nav:
+            self.nav.append(a['href'])
+            if a.get('aria-current')=='page':self.current.append(a['href'])
+        if tag in ('a','script','link','img'):
+            v=a.get('href') or a.get('src')
+            if v and not v.startswith(('https:','http:','#')):self.links.append(v.split('#')[0].split('?')[0])
+    def handle_endtag(self,tag):
+        if tag=='nav':self.in_nav=False
+pages=sorted(Path('.').glob('*.html'));assert len(pages)==7
+reference=None
+for p in pages:
+    h=Page();h.feed(p.read_text());assert h.current==[p.name],p
+    if reference is None:reference=h.nav
+    assert h.nav==reference and len(h.nav)==7,p
+    for link in h.links:assert Path(link).is_file(),(p,link)
+records=json.loads(Path('data/benchmark-cases.json').read_text())['records']
+assert len(records)==len({r['id'] for r in records})==48
+assert sum(r['baseline']=='recovered' for r in records)==33
+assert sum(r['baseline']=='missed' for r in records)==15
+catalog=json.loads(Path('data/cases.json').read_text())['cases']
+for c in catalog:
+    p=Path('data')/c['path'];d=json.loads(p.read_text());assert d['id']==c['id']
+    for f in d['frames']:
+        for name in f['layers'].values():assert (p.parent/name).is_file()
+print('Validated seven pages, identical navigation, links, 48 benchmark records and published assets')
