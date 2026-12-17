@@ -5,6 +5,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -39,6 +40,23 @@ jobs:
         with:
           path: public
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for the uploaded artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 24); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '[.artifacts[] | select(.expired == false)] | length') || count=0
+            if [ "$count" = 1 ]; then
+              echo "Artifact visible; allowing metadata to propagate."
+              sleep 20
+              exit 0
+            fi
+            echo "Artifact visibility check $attempt: $count"
+            sleep 10
+          done
+          echo "::error::Uploaded Pages artifact did not become visible."
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
         with:
