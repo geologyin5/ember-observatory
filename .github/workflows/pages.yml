@@ -1,0 +1,41 @@
+name: Publish EMBER
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: ember-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Validate and stage public website
+        run: |
+          node --check real.js
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('data/cases/recovered-example-01')
+          d=json.loads((p/'summary.json').read_text())
+          assert len(d['frames'])==14
+          for f in d['frames']:
+              for x in f['layers'].values():
+                  assert (p/x).is_file(), x
+          PY
+          mkdir public
+          cp index.html mark.svg real.js public/
+          cp -r data public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
