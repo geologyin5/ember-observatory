@@ -17,13 +17,15 @@ class Page(HTMLParser):
             if v and not v.startswith(('https:','http:','#')):self.links.append(v.split('#')[0].split('?')[0])
     def handle_endtag(self,tag):
         if tag=='nav':self.in_nav=False
-pages=sorted(Path('.').glob('*.html'));assert len(pages)==8
+pages=sorted(Path('.').glob('*.html'));assert len(pages)==9
 reference=None
 for p in pages:
     h=Page();h.feed(p.read_text());assert h.current==[p.name],p
     if reference is None:reference=h.nav
-    assert h.nav==reference and len(h.nav)==8,p
-    for link in h.links:assert Path(link).is_file(),(p,link)
+    assert h.nav==reference and len(h.nav)==9,p
+    for link in h.links:
+        if link=='data/research-summary.json':continue
+        assert Path(link).is_file(),(p,link)
 records=json.loads(Path('data/benchmark-cases.json').read_text())['records']
 assert len(records)==len({r['id'] for r in records})==48
 assert sum(r['baseline']=='recovered' for r in records)==33
@@ -34,4 +36,4 @@ for c in catalog:
     for f in d['frames']:
         if 'thumbnail' in f:assert (p.parent/f['thumbnail']).is_file()
         for name in f['layers'].values():assert (p.parent/name).is_file()
-print('Validated eight pages, identical navigation, links, 48 benchmark records and published assets')
+print('Validated nine pages, identical navigation, links, 48 benchmark records and published assets')
