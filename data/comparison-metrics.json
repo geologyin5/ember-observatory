@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "version": "0.33 stack",
+      "injection": 34,
+      "historical": 5,
+      "future": 3,
+      "tracks": 36
+    },
+    {
+      "version": "0.34 pruned",
+      "injection": 51,
+      "historical": 6,
+      "future": 4,
+      "tracks": 19
+    },
+    {
+      "version": "0.35 joint",
+      "injection": 57,
+      "historical": 3,
+      "future": 3,
+      "tracks": 42
+    },
+    {
+      "version": "0.37 combined",
+      "injection": null,
+      "historical": 10,
+      "future": 8,
+      "tracks": 106
+    }
+  ],
+  "denominators": {
+    "injection": 144,
+    "historical": 48,
+    "future": 48,
+    "tracks": null
+  }
+}
