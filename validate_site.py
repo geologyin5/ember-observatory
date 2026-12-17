@@ -32,5 +32,6 @@ catalog=json.loads(Path('data/cases.json').read_text())['cases']
 for c in catalog:
     p=Path('data')/c['path'];d=json.loads(p.read_text());assert d['id']==c['id']
     for f in d['frames']:
+        if 'thumbnail' in f:assert (p.parent/f['thumbnail']).is_file()
         for name in f['layers'].values():assert (p.parent/name).is_file()
 print('Validated eight pages, identical navigation, links, 48 benchmark records and published assets')
