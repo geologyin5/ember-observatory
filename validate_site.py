@@ -48,3 +48,18 @@ for a in evo['arms']:
     assert 6+len(a['gains'])-len(a['losses'])==a['measured']
     assert set(a['gains']+a['losses'])<={c['id'] for c in evo['cases']}
 print('Validated evolution case provenance and paired counts')
+
+sens=json.loads(Path('data/sensitivity.json').read_text())
+assert len(sens['rows'])==36
+for v,arm in {(r['version'],r['arm']) for r in sens['rows']}:
+    group=[r for r in sens['rows'] if r['version']==v and r['arm']==arm]
+    overall=next(r for r in group if r['axis']=='overall')
+    assert overall['trials']==144
+    for axis in ('amplitude','acceleration'):
+        bins=[r for r in group if r['axis']==axis]
+        for k in ('trials','recovered','tracks','control_overlap'):
+            assert sum(r[k] for r in bins)==overall[k],(v,arm,axis,k)
+    assert all(0<=r['recovered']<=r['trials'] for r in group)
+for p in sens['paired']:
+    assert p['both']+p['gained']+p['lost']+p['neither']==144
+print('Validated sensitivity strata and paired injection counts')

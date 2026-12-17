@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "scope": "Correlated synthetic crop injections in six backgrounds. Amplitude is dimensionless, not calibrated magnitude or flux. Acceleration is the archived injection setting; axes are marginal summaries, not a joint grid.",
+  "rows": [
+    {
+      "version": "0.33",
+      "arm": "stack_native",
+      "label": "Legacy stack",
+      "axis": "overall",
+      "level": "all",
+      "trials": 144,
+      "recovered": 34,
+      "tracks": 93,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "stack_native",
+      "label": "Legacy stack",
+      "axis": "amplitude",
+      "level": "1.0",
+      "trials": 48,
+      "recovered": 0,
+      "tracks": 16,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "stack_native",
+      "label": "Legacy stack",
+      "axis": "amplitude",
+      "level": "2.0",
+      "trials": 48,
+      "recovered": 5,
+      "tracks": 22,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "stack_native",
+      "label": "Legacy stack",
+      "axis": "amplitude",
+      "level": "4.0",
+      "trials": 48,
+      "recovered": 29,
+      "tracks": 55,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "stack_native",
+      "label": "Legacy stack",
+      "axis": "acceleration",
+      "level": "0.0",
+      "trials": 72,
+      "recovered": 18,
+      "tracks": 52,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "stack_native",
+      "label": "Legacy stack",
+      "axis": "acceleration",
+      "level": "30.0",
+      "trials": 72,
+      "recovered": 16,
+      "tracks": 41,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "motion_native",
+      "label": "Motion branch",
+      "axis": "overall",
+      "level": "all",
+      "trials": 144,
+      "recovered": 31,
+      "tracks": 85,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "motion_native",
+      "label": "Motion branch",
+      "axis": "amplitude",
+      "level": "1.0",
+      "trials": 48,
+      "recovered": 0,
+      "tracks": 16,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "motion_native",
+      "label": "Motion branch",
+      "axis": "amplitude",
+      "level": "2.0",
+      "trials": 48,
+      "recovered": 4,
+      "tracks": 20,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "motion_native",
+      "label": "Motion branch",
+      "axis": "amplitude",
+      "level": "4.0",
+      "trials": 48,
+      "recovered": 27,
+      "tracks": 49,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "motion_native",
+      "label": "Motion branch",
+      "axis": "acceleration",
+      "level": "0.0",
+      "trials": 72,
+      "recovered": 18,
+      "tracks": 48,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.33",
+      "arm": "motion_native",
+      "label": "Motion branch",
+      "axis": "acceleration",
+      "level": "30.0",
+      "trials": 72,
+      "recovered": 13,
+      "tracks": 37,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "legacy_native",
+      "label": "Legacy comparator",
+      "axis": "overall",
+      "level": "all",
+      "trials": 144,
+      "recovered": 34,
+      "tracks": 93,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "legacy_native",
+      "label": "Legacy comparator",
+      "axis": "amplitude",
+      "level": "1.0",
+      "trials": 48,
+      "recovered": 0,
+      "tracks": 16,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "legacy_native",
+      "label": "Legacy comparator",
+      "axis": "amplitude",
+      "level": "2.0",
+      "trials": 48,
+      "recovered": 5,
+      "tracks": 22,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "legacy_native",
+      "label": "Legacy comparator",
+      "axis": "amplitude",
+      "level": "4.0",
+      "trials": 48,
+      "recovered": 29,
+      "tracks": 55,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "legacy_native",
+      "label": "Legacy comparator",
+      "axis": "acceleration",
+      "level": "0.0",
+      "trials": 72,
+      "recovered": 18,
+      "tracks": 52,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "legacy_native",
+      "label": "Legacy comparator",
+      "axis": "acceleration",
+      "level": "30.0",
+      "trials": 72,
+      "recovered": 16,
+      "tracks": 41,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "pruned_native",
+      "label": "Pruned profile",
+      "axis": "overall",
+      "level": "all",
+      "trials": 144,
+      "recovered": 51,
+      "tracks": 91,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "pruned_native",
+      "label": "Pruned profile",
+      "axis": "amplitude",
+      "level": "1.0",
+      "trials": 48,
+      "recovered": 0,
+      "tracks": 8,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "pruned_native",
+      "label": "Pruned profile",
+      "axis": "amplitude",
+      "level": "2.0",
+      "trials": 48,
+      "recovered": 10,
+      "tracks": 19,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "pruned_native",
+      "label": "Pruned profile",
+      "axis": "amplitude",
+      "level": "4.0",
+      "trials": 48,
+      "recovered": 41,
+      "tracks": 64,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "pruned_native",
+      "label": "Pruned profile",
+      "axis": "acceleration",
+      "level": "0.0",
+      "trials": 72,
+      "recovered": 26,
+      "tracks": 49,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.34",
+      "arm": "pruned_native",
+      "label": "Pruned profile",
+      "axis": "acceleration",
+      "level": "30.0",
+      "trials": 72,
+      "recovered": 25,
+      "tracks": 42,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "profile_native",
+      "label": "Pruned profile comparator",
+      "axis": "overall",
+      "level": "all",
+      "trials": 144,
+      "recovered": 51,
+      "tracks": 91,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "profile_native",
+      "label": "Pruned profile comparator",
+      "axis": "amplitude",
+      "level": "1.0",
+      "trials": 48,
+      "recovered": 0,
+      "tracks": 8,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "profile_native",
+      "label": "Pruned profile comparator",
+      "axis": "amplitude",
+      "level": "2.0",
+      "trials": 48,
+      "recovered": 10,
+      "tracks": 19,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "profile_native",
+      "label": "Pruned profile comparator",
+      "axis": "amplitude",
+      "level": "4.0",
+      "trials": 48,
+      "recovered": 41,
+      "tracks": 64,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "profile_native",
+      "label": "Pruned profile comparator",
+      "axis": "acceleration",
+      "level": "0.0",
+      "trials": 72,
+      "recovered": 26,
+      "tracks": 49,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "profile_native",
+      "label": "Pruned profile comparator",
+      "axis": "acceleration",
+      "level": "30.0",
+      "trials": 72,
+      "recovered": 25,
+      "tracks": 42,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "joint_native",
+      "label": "Joint profile",
+      "axis": "overall",
+      "level": "all",
+      "trials": 144,
+      "recovered": 57,
+      "tracks": 108,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "joint_native",
+      "label": "Joint profile",
+      "axis": "amplitude",
+      "level": "1.0",
+      "trials": 48,
+      "recovered": 0,
+      "tracks": 16,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "joint_native",
+      "label": "Joint profile",
+      "axis": "amplitude",
+      "level": "2.0",
+      "trials": 48,
+      "recovered": 13,
+      "tracks": 27,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "joint_native",
+      "label": "Joint profile",
+      "axis": "amplitude",
+      "level": "4.0",
+      "trials": 48,
+      "recovered": 44,
+      "tracks": 65,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "joint_native",
+      "label": "Joint profile",
+      "axis": "acceleration",
+      "level": "0.0",
+      "trials": 72,
+      "recovered": 31,
+      "tracks": 59,
+      "control_overlap": 0
+    },
+    {
+      "version": "0.35",
+      "arm": "joint_native",
+      "label": "Joint profile",
+      "axis": "acceleration",
+      "level": "30.0",
+      "trials": 72,
+      "recovered": 26,
+      "tracks": 49,
+      "control_overlap": 0
+    }
+  ],
+  "paired": [
+    {
+      "version": "0.34",
+      "label": "Pruned vs legacy",
+      "both": 29,
+      "gained": 22,
+      "lost": 5,
+      "neither": 88
+    },
+    {
+      "version": "0.35",
+      "label": "Joint vs pruned",
+      "both": 49,
+      "gained": 8,
+      "lost": 2,
+      "neither": 85
+    }
+  ]
+}
