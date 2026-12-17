@@ -18,7 +18,8 @@
         "raw": "frames/raw/00.png",
         "residual": "frames/residual/00.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/00.webp"
     },
     {
       "file": "22356893.fts",
@@ -28,7 +29,8 @@
         "raw": "frames/raw/01.png",
         "residual": "frames/residual/01.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/01.webp"
     },
     {
       "file": "22356894.fts",
@@ -38,7 +40,8 @@
         "raw": "frames/raw/02.png",
         "residual": "frames/residual/02.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/02.webp"
     },
     {
       "file": "22356895.fts",
@@ -51,7 +54,8 @@
         "mask": "frames/mask/03.png",
         "residual": "frames/residual/03.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/03.webp"
     },
     {
       "file": "22356896.fts",
@@ -64,7 +68,8 @@
         "mask": "frames/mask/04.png",
         "residual": "frames/residual/04.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/04.webp"
     },
     {
       "file": "22356897.fts",
@@ -77,7 +82,8 @@
         "mask": "frames/mask/05.png",
         "residual": "frames/residual/05.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/05.webp"
     },
     {
       "file": "22356898.fts",
@@ -90,7 +96,8 @@
         "mask": "frames/mask/06.png",
         "residual": "frames/residual/06.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/06.webp"
     },
     {
       "file": "22356899.fts",
@@ -103,7 +110,8 @@
         "mask": "frames/mask/07.png",
         "residual": "frames/residual/07.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/07.webp"
     },
     {
       "file": "22356900.fts",
@@ -116,7 +124,8 @@
         "mask": "frames/mask/08.png",
         "residual": "frames/residual/08.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/08.webp"
     },
     {
       "file": "22356901.fts",
@@ -129,7 +138,8 @@
         "mask": "frames/mask/09.png",
         "residual": "frames/residual/09.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/09.webp"
     },
     {
       "file": "22356902.fts",
@@ -139,7 +149,8 @@
         "raw": "frames/raw/10.png",
         "residual": "frames/residual/10.png"
       },
-      "withheld": false
+      "withheld": false,
+      "thumbnail": "thumbs/10.webp"
     },
     {
       "file": "22356903.fts",
@@ -149,7 +160,8 @@
         "raw": "frames/raw/11.png",
         "future": "frames/future/11.png"
       },
-      "withheld": true
+      "withheld": true,
+      "thumbnail": "thumbs/11.webp"
     },
     {
       "file": "22356904.fts",
@@ -159,7 +171,8 @@
         "raw": "frames/raw/12.png",
         "future": "frames/future/12.png"
       },
-      "withheld": true
+      "withheld": true,
+      "thumbnail": "thumbs/12.webp"
     },
     {
       "file": "22356905.fts",
@@ -169,7 +182,8 @@
         "raw": "frames/raw/13.png",
         "future": "frames/future/13.png"
       },
-      "withheld": true
+      "withheld": true,
+      "thumbnail": "thumbs/13.webp"
     }
   ],
   "model": [

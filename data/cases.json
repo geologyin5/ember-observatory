@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": "cmt0240",
-      "title": "CMT0240 · Historical recovered comet",
+      "title": "CMT0240 \u00b7 Historical recovered comet",
       "category": "recovered",
       "date": "2011-01-01",
       "path": "cases/recovered-example-01/summary.json",
@@ -11,7 +11,44 @@
         "recovered",
         "edge-of-image",
         "future-corroborated"
-      ]
+      ],
+      "thumbnail": "cases/recovered-example-01/thumbs/00.webp"
+    },
+    {
+      "id": "cmt0323",
+      "title": "CMT0323 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2010-06-08",
+      "path": "cases/cmt0323/summary.json",
+      "tags": [
+        "missed",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt0323/thumbs/00.webp"
+    },
+    {
+      "id": "cmt1294",
+      "title": "CMT1294 \u00b7 Baseline recovered",
+      "category": "recovered",
+      "date": "2009-07-03",
+      "path": "cases/cmt1294/summary.json",
+      "tags": [
+        "recovered",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt1294/thumbs/00.webp"
+    },
+    {
+      "id": "cmt1998",
+      "title": "CMT1998 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2013-12-22",
+      "path": "cases/cmt1998/summary.json",
+      "tags": [
+        "missed",
+        "guided gate not passed"
+      ],
+      "thumbnail": "cases/cmt1998/thumbs/00.webp"
     }
   ],
   "planned": [
