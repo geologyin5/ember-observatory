@@ -1,0 +1,679 @@
+{
+  "schema": 1,
+  "source": "EMBER v0.36 historical failure audit",
+  "scope": "48 design-informed historical object blocks; baseline outcome and experimental profile recovery are separate endpoints",
+  "records": [
+    {
+      "id": "cmt0038",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0061",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0117",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0179",
+      "baseline": "missed",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0210",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0222",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": true,
+        "refined": true,
+        "patch_eligible": true,
+        "top12": true,
+        "top6": true,
+        "profile": true
+      },
+      "category": "profile_recovered"
+    },
+    {
+      "id": "cmt0240",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": true,
+        "refined": true,
+        "patch_eligible": true,
+        "top12": true,
+        "top6": true,
+        "profile": true
+      },
+      "category": "profile_recovered"
+    },
+    {
+      "id": "cmt0323",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0349",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0380",
+      "baseline": "missed",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0390",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0405",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": true,
+        "refined": true,
+        "patch_eligible": true,
+        "top12": true,
+        "top6": true,
+        "profile": true
+      },
+      "category": "profile_recovered"
+    },
+    {
+      "id": "cmt0409",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0543",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0612",
+      "baseline": "missed",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0650",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0651",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0727",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": true,
+        "refined": true,
+        "patch_eligible": true,
+        "top12": true,
+        "top6": true,
+        "profile": true
+      },
+      "category": "profile_recovered"
+    },
+    {
+      "id": "cmt0740",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0742",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0776",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0795",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0822",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0862",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0863",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0899",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0926",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0933",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt0979",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1269",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1294",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": true,
+        "refined": true,
+        "patch_eligible": true,
+        "top12": true,
+        "top6": true,
+        "profile": true
+      },
+      "category": "profile_recovered"
+    },
+    {
+      "id": "cmt1348",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1368",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1437",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1441",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1497",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1551",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1655",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1701",
+      "baseline": "missed",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1704",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": true,
+        "refined": true,
+        "patch_eligible": true,
+        "top12": true,
+        "top6": true,
+        "profile": true
+      },
+      "category": "profile_recovered"
+    },
+    {
+      "id": "cmt1725",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1735",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1785",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1796",
+      "baseline": "missed",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1871",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1881",
+      "baseline": "recovered",
+      "reference_gate": true,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1949",
+      "baseline": "recovered",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    },
+    {
+      "id": "cmt1998",
+      "baseline": "missed",
+      "reference_gate": false,
+      "stages": {
+        "seed": false,
+        "refined": false,
+        "patch_eligible": false,
+        "top12": false,
+        "top6": false,
+        "profile": false
+      },
+      "category": "no_matching_retained_coarse_seed"
+    }
+  ]
+}
