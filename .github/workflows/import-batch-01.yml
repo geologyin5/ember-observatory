@@ -1,0 +1,41 @@
+name: Import three approved historical image cases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-batch-01.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ember-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Download and verify release packages
+        run: |
+          mkdir -p /tmp/ember-import
+          curl -fsSL --retry 2 --max-time 120 'https://sdmntpreastus3.oaiusercontent.com/files/00000000-1df8-8212-b342-5b0b3183cdf2/raw?se=2026-12-17T07%3A23%3A52Z&sp=r&sv=2026-06-06&sr=b&scid=3ec36f49-004c-5b4a-87a1-ffbaf50b7f23&skoid=434ec24f-a0f0-4e64-b0de-2e2053f69735&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-16T23%3A18%3A14Z&ske=2026-12-17T23%3A18%3A14Z&sks=b&skv=2026-06-06&sig=stnXYhkxF5tlZywmGn9S78Njke4jT69xdEtQBxvk/FM%3D' -o /tmp/ember-import/cmt0323.zip
+          echo 'f29645d94208d39a55fb49eb53d20ff25235671f3757ca35bf3bc08dee0b778f  /tmp/ember-import/cmt0323.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 120 'https://sdmntpreastus3.oaiusercontent.com/files/00000000-72a8-8212-92cc-831261692b2f/raw?se=2026-12-17T07%3A23%3A54Z&sp=r&sv=2026-06-06&sr=b&scid=b5c93d99-25be-5c38-87c1-b97b6e1499a7&skoid=434ec24f-a0f0-4e64-b0de-2e2053f69735&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-16T23%3A31%3A56Z&ske=2026-12-17T23%3A31%3A56Z&sks=b&skv=2026-06-06&sig=sGCqBJkKQKZ4DjP4ZqxuLBCz3nDpsFJJiHCHh%2BhrXqs%3D' -o /tmp/ember-import/cmt1998.zip
+          echo '64dcdc7ad5d51e7f4b8e9ece267f0674c6d7f3a6a719a4fa5fccb1a6c25d362d  /tmp/ember-import/cmt1998.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 120 'https://sdmntpreastus3.oaiusercontent.com/files/00000000-5c60-8212-af44-872ec67b5589/raw?se=2026-12-17T07%3A23%3A57Z&sp=r&sv=2026-06-06&sr=b&scid=a4eebba9-93c3-51b5-ad78-55437506aac3&skoid=434ec24f-a0f0-4e64-b0de-2e2053f69735&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-16T10%3A26%3A57Z&ske=2026-12-17T10%3A26%3A57Z&sks=b&skv=2026-06-06&sig=ffsKJzB52KT07y3jGsjhLoFLXu7MH4R1Sq9K8yawQd4%3D' -o /tmp/ember-import/cmt1294.zip
+          echo '07c9e2bbf08bb4afdcdf5a542ca72b3ad63c9b29b829e70cb12230147070c69a  /tmp/ember-import/cmt1294.zip' | sha256sum -c -
+      - name: Validate, thumbnail and register reviewed cases
+        run: python import_cases.py /tmp/ember-import
+      - name: Commit public image assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Publish three verified historical observation cases"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
