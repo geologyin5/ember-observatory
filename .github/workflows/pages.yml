@@ -34,7 +34,7 @@ jobs:
           PY
           python validate_site.py
           mkdir public
-          cp *.html *.js site.css mark.svg public/
+          cp *.html *.js *.css mark.svg public/
           cp -r data public/
       - uses: actions/upload-pages-artifact@v3
         with:
