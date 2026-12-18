@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "id": "cmt0409",
+  "title": "Historical baseline missed comet",
+  "category": "missed",
+  "experimental_profile_recovered": false,
+  "version": "v0.34 pruned profile / v0.36 audit",
+  "source": "NASA comet training archive, SOHO/LASCO C2",
+  "credit": "SOHO (ESA & NASA), LASCO consortium; NASA comet training archive; EMBER processing",
+  "source_url": "https://registry.opendata.aws/nasa-comets/",
+  "width": 1024,
+  "height": 1024,
+  "prefix_count": 7,
+  "frames": [
+    {
+      "file": "22778889.fts",
+      "utc": "2020-08-02T10:48:05.510000+00:00",
+      "sha256": "18908a4f034142e0e00db59088171fa06a1da942d6e8e892c69e171818f3ad63",
+      "layers": {
+        "raw": "frames/raw/00.png",
+        "background": "frames/background/00.png",
+        "signed": "frames/signed/00.png",
+        "mask": "frames/mask/00.png",
+        "residual": "frames/residual/00.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/00.webp"
+    },
+    {
+      "file": "22778890.fts",
+      "utc": "2020-08-02T11:00:05.601000+00:00",
+      "sha256": "77726c364ae390108f9de652f96eb969a790ac777d84dc11cb8e0fda3ee357e8",
+      "layers": {
+        "raw": "frames/raw/01.png",
+        "background": "frames/background/01.png",
+        "signed": "frames/signed/01.png",
+        "mask": "frames/mask/01.png",
+        "residual": "frames/residual/01.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/01.webp"
+    },
+    {
+      "file": "22778892.fts",
+      "utc": "2020-08-02T11:24:05.584000+00:00",
+      "sha256": "071e8744a3087e2a88cf80992b86d2123144dfa9d6ec5bf595f1f09127b01129",
+      "layers": {
+        "raw": "frames/raw/02.png",
+        "background": "frames/background/02.png",
+        "signed": "frames/signed/02.png",
+        "mask": "frames/mask/02.png",
+        "residual": "frames/residual/02.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/02.webp"
+    },
+    {
+      "file": "22778893.fts",
+      "utc": "2020-08-02T11:36:06.776000+00:00",
+      "sha256": "47012e5bf49666746d54e991e60cb0d477b67ecaf7f0e9728282ab340868bab9",
+      "layers": {
+        "raw": "frames/raw/03.png",
+        "background": "frames/background/03.png",
+        "signed": "frames/signed/03.png",
+        "mask": "frames/mask/03.png",
+        "residual": "frames/residual/03.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/03.webp"
+    },
+    {
+      "file": "22778894.fts",
+      "utc": "2020-08-02T11:48:05.467000+00:00",
+      "sha256": "ca23d65400fb7f366673bff6ed5f36f5b5debc8b9d8508432adca4ad4836690b",
+      "layers": {
+        "raw": "frames/raw/04.png",
+        "background": "frames/background/04.png",
+        "signed": "frames/signed/04.png",
+        "mask": "frames/mask/04.png",
+        "residual": "frames/residual/04.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/04.webp"
+    },
+    {
+      "file": "22778895.fts",
+      "utc": "2020-08-02T12:00:05.759000+00:00",
+      "sha256": "87a47199813ce5bf98bd12b7ad8ace8c0f7343b5b2352242a03cff6b78af5259",
+      "layers": {
+        "raw": "frames/raw/05.png",
+        "background": "frames/background/05.png",
+        "signed": "frames/signed/05.png",
+        "mask": "frames/mask/05.png",
+        "residual": "frames/residual/05.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/05.webp"
+    },
+    {
+      "file": "22778896.fts",
+      "utc": "2020-08-02T12:12:05.450000+00:00",
+      "sha256": "b539c4e89c10d1f9d82d2ee860b7833f845e5805372658de8fab92c898a0410d",
+      "layers": {
+        "raw": "frames/raw/06.png",
+        "background": "frames/background/06.png",
+        "signed": "frames/signed/06.png",
+        "mask": "frames/mask/06.png",
+        "residual": "frames/residual/06.png"
+      },
+      "withheld": false,
+      "thumbnail": "thumbs/06.webp"
+    },
+    {
+      "file": "22778897.fts",
+      "utc": "2020-08-02T12:24:05.542000+00:00",
+      "sha256": "dd306c3f79ee847dc334f2c46106489ce087af56a6511e74f5542f3e82648e91",
+      "layers": {
+        "raw": "frames/raw/07.png",
+        "future": "frames/future/07.png"
+      },
+      "withheld": true,
+      "thumbnail": "thumbs/07.webp"
+    },
+    {
+      "file": "22778898.fts",
+      "utc": "2020-08-02T12:36:05.434000+00:00",
+      "sha256": "22b42a091853deff482ad129f8605e448bcd037331d32c2537c4156393316e5d",
+      "layers": {
+        "raw": "frames/raw/08.png",
+        "future": "frames/future/08.png"
+      },
+      "withheld": true,
+      "thumbnail": "thumbs/08.webp"
+    },
+    {
+      "file": "22778899.fts",
+      "utc": "2020-08-02T12:48:05.425000+00:00",
+      "sha256": "9178c33d7abfe2ab650a10ebbeb16e0a6e64b6c8afda4c1de6ea7f5294ce5af4",
+      "layers": {
+        "raw": "frames/raw/09.png",
+        "future": "frames/future/09.png"
+      },
+      "withheld": true,
+      "thumbnail": "thumbs/09.webp"
+    }
+  ],
+  "model": [],
+  "measured": [],
+  "forecast": [],
+  "reference": [
+    {
+      "frame": 0,
+      "x": 8.21,
+      "y": 285.59
+    },
+    {
+      "frame": 1,
+      "x": 17.86,
+      "y": 273.06
+    },
+    {
+      "frame": 2,
+      "x": 31.25,
+      "y": 259.67
+    },
+    {
+      "frame": 3,
+      "x": 50.89,
+      "y": 236.13
+    },
+    {
+      "frame": 4,
+      "x": 61.73,
+      "y": 223.43
+    },
+    {
+      "frame": 5,
+      "x": 73.08,
+      "y": 211.74
+    },
+    {
+      "frame": 6,
+      "x": 85.11,
+      "y": 199.54
+    },
+    {
+      "frame": 7,
+      "x": 96.58,
+      "y": 187.55
+    },
+    {
+      "frame": 8,
+      "x": 108.27,
+      "y": 175.87
+    },
+    {
+      "frame": 9,
+      "x": 120.3,
+      "y": 163.84
+    }
+  ],
+  "stack_score": null,
+  "support": 0,
+  "linear": null,
+  "curve": null,
+  "future_reference_corroborated": null,
+  "window_selection": "reference-guided diagnostic only",
+  "audit": {
+    "windows": [
+      {
+        "start": 0,
+        "length": 7,
+        "stages": {
+          "seed": 0,
+          "refined": 0,
+          "patch_eligible": 0,
+          "top12": 0,
+          "top6": 0,
+          "profile": 0
+        },
+        "counts": {
+          "seed": 72,
+          "refined": 72,
+          "patch_eligible": 72,
+          "top12": 12,
+          "top6": 6,
+          "profile": 0
+        },
+        "reference": {
+          "evidence": {
+            "score": 7.091950009641886,
+            "offset_excess": 4.982450187374258,
+            "offset_percentile": 1.0,
+            "controls": 28,
+            "control_scores": [
+              0.18815250981541248,
+              0.634553485121533,
+              -1.4639370394570979,
+              -0.501439513940493,
+              -0.44692552772404354,
+              2.594700797296577,
+              0.813175692679857,
+              0.6674036228977953,
+              0.2670040949293278,
+              0.047727887354866036,
+              2.0650093772179794,
+              0.2060332059497691,
+              0.008646375137753107,
+              -1.2259741394246058,
+              -0.4345255469431076,
+              -0.29339384542671115,
+              -1.903350906176234,
+              0.5651029145502131,
+              -1.9173279997741457,
+              0.8325412366767455,
+              -0.512198403252144,
+              2.1334562157559005,
+              -1.2422851440143214,
+              0.41633427244036963,
+              -1.8082418441296524,
+              -0.03714437771014168,
+              -1.6340310708484986,
+              1.020301204033672
+            ],
+            "covered": 7,
+            "responses": [
+              3.1571154594421387,
+              3.038381814956665,
+              -0.1785988211631775,
+              3.870711326599121,
+              3.034956216812134,
+              3.550337553024292,
+              2.290632486343384
+            ],
+            "coverage_mask": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "positive": 6,
+            "first_half": 3.473857941662232,
+            "last_half": 6.373318791389465
+          },
+          "gate": true,
+          "speed_min": 47.341357890153155,
+          "speed_max": 153.0324251945991,
+          "linear_press": 6.436922435266574,
+          "quadratic_press": 7.1008165671137276,
+          "coverage": 7
+        },
+        "matching_profile_attempts": []
+      }
+    ],
+    "reference_frames": [
+      {
+        "frame": 0,
+        "file": "22778889.fts",
+        "x": 8.21,
+        "y": 285.59,
+        "edge_px": 8.21,
+        "profile": {
+          "x": 7.107360911890184,
+          "y": 286.6778499355981,
+          "response": 0.9431855660270706,
+          "amplitude_native": 0.40441534440063026,
+          "noise_native": 0.42877601075271654,
+          "width_px": 2.024532823950449,
+          "error_proxy_px": 1.6229856882736426,
+          "improvement": 7.552727104074052
+        }
+      },
+      {
+        "frame": 1,
+        "file": "22778890.fts",
+        "x": 17.86,
+        "y": 273.06,
+        "edge_px": 17.86,
+        "profile": {
+          "x": 18.012625020828988,
+          "y": 272.53766999879673,
+          "response": 3.6766128176606636,
+          "amplitude_native": 2.0919948706619067,
+          "noise_native": 0.5690005922334217,
+          "width_px": 0.8000000000002104,
+          "error_proxy_px": 0.35569796617630955,
+          "improvement": 23.106792176724213
+        }
+      },
+      {
+        "frame": 2,
+        "file": "22778892.fts",
+        "x": 31.25,
+        "y": 259.67,
+        "edge_px": 31.25,
+        "profile": {
+          "x": 32.26230691343226,
+          "y": 259.2225108501751,
+          "response": 2.6987299571521803,
+          "amplitude_native": 1.1258935415672588,
+          "noise_native": 0.4171938502344087,
+          "width_px": 0.8000000000000019,
+          "error_proxy_px": 0.5408384893596185,
+          "improvement": 12.864437638931975
+        }
+      },
+      {
+        "frame": 3,
+        "file": "22778893.fts",
+        "x": 50.89,
+        "y": 236.13,
+        "edge_px": 50.89,
+        "profile": {
+          "x": 50.6389125854564,
+          "y": 235.68030201336708,
+          "response": 6.422381980015812,
+          "amplitude_native": 2.5044005079326555,
+          "noise_native": 0.389948856316156,
+          "width_px": 0.8000000000000038,
+          "error_proxy_px": 0.3,
+          "improvement": 33.401257913132895
+        }
+      },
+      {
+        "frame": 4,
+        "file": "22778894.fts",
+        "x": 61.73,
+        "y": 223.43,
+        "edge_px": 61.73,
+        "profile": {
+          "x": 62.09335777661098,
+          "y": 223.69018621654385,
+          "response": 4.361019911359005,
+          "amplitude_native": 2.329080716468581,
+          "noise_native": 0.534067893247197,
+          "width_px": 0.8000000000000002,
+          "error_proxy_px": 0.3122004944117283,
+          "improvement": 21.701382900837388
+        }
+      },
+      {
+        "frame": 5,
+        "file": "22778895.fts",
+        "x": 73.08,
+        "y": 211.74,
+        "edge_px": 73.08,
+        "profile": {
+          "x": 73.29965068742973,
+          "y": 211.93420900866957,
+          "response": 4.8837715854857215,
+          "amplitude_native": 2.1279681631869694,
+          "noise_native": 0.43572229493925635,
+          "width_px": 0.8000000000000002,
+          "error_proxy_px": 0.363721079531835,
+          "improvement": 21.54543513078667
+        }
+      },
+      {
+        "frame": 6,
+        "file": "22778896.fts",
+        "x": 85.11,
+        "y": 199.54,
+        "edge_px": 85.11,
+        "profile": {
+          "x": 85.17628336070342,
+          "y": 199.4532571615484,
+          "response": 4.096843427544099,
+          "amplitude_native": 1.8133218051219158,
+          "noise_native": 0.4426143779209383,
+          "width_px": 0.8000000000000002,
+          "error_proxy_px": 0.31486584921087274,
+          "improvement": 22.925870227367284
+        }
+      }
+    ],
+    "stage_matches": {
+      "seed": false,
+      "refined": false,
+      "patch_eligible": false,
+      "top12": false,
+      "top6": false,
+      "profile": false
+    },
+    "reference_gate": true,
+    "max_gap_minutes": 23.999716667334237
+  },
+  "notes": "Exposure-normalized FITS previews; y increases downward. Display stretches are not calibrated photometry. Reference-selected diagnostic window for cases without a matching experimental profile is not a detection; no matching detector trajectory or forecast is invented. Withheld response maps use fixed prefix background, not future-fitted models. Design-informed historical replay, not independent validation."
+}

@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-18T06:10:15.172501+00:00",
+  "scope": "Historical design-informed experiments; no independent discovery claims.",
+  "versions": [
+    {
+      "version": "0.33",
+      "status": "archived experiment",
+      "metrics": [
+        {
+          "label": "Native injection recovery",
+          "count": 34,
+          "total": 144
+        },
+        {
+          "label": "Historical native recovery",
+          "count": 5,
+          "total": 48
+        },
+        {
+          "label": "Withheld reference matches",
+          "count": 3,
+          "total": 48
+        },
+        {
+          "label": "Retained native tracks",
+          "count": 36
+        }
+      ]
+    },
+    {
+      "version": "0.34",
+      "status": "archived experiment",
+      "metrics": [
+        {
+          "label": "Native injection recovery",
+          "count": 51,
+          "total": 144
+        },
+        {
+          "label": "Historical native recovery",
+          "count": 6,
+          "total": 48
+        },
+        {
+          "label": "Withheld reference matches",
+          "count": 4,
+          "total": 48
+        },
+        {
+          "label": "Retained native tracks",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "version": "0.35",
+      "status": "archived experiment",
+      "metrics": [
+        {
+          "label": "Native injection recovery",
+          "count": 57,
+          "total": 144
+        },
+        {
+          "label": "Historical native recovery",
+          "count": 3,
+          "total": 48
+        },
+        {
+          "label": "Withheld reference matches",
+          "count": 3,
+          "total": 48
+        },
+        {
+          "label": "Retained native tracks",
+          "count": 42
+        }
+      ]
+    },
+    {
+      "version": "0.36",
+      "status": "archived experiment",
+      "metrics": [
+        {
+          "label": "Baseline missed blocks",
+          "count": 15,
+          "total": 48
+        },
+        {
+          "label": "Guided gate passes among baseline misses",
+          "count": 10,
+          "total": 15
+        },
+        {
+          "label": "Experimental profile recovery",
+          "count": 6,
+          "total": 48
+        }
+      ]
+    },
+    {
+      "version": "0.37",
+      "status": "archived experiment",
+      "metrics": [
+        {
+          "label": "baseline experimental native recovery",
+          "count": 6,
+          "total": 48
+        },
+        {
+          "label": "baseline retained native tracks",
+          "count": 19
+        },
+        {
+          "label": "baseline additional baseline misses recovered",
+          "count": 0,
+          "total": 15
+        },
+        {
+          "label": "spatial experimental native recovery",
+          "count": 9,
+          "total": 48
+        },
+        {
+          "label": "spatial retained native tracks",
+          "count": 63
+        },
+        {
+          "label": "spatial additional baseline misses recovered",
+          "count": 0,
+          "total": 15
+        },
+        {
+          "label": "fine experimental native recovery",
+          "count": 6,
+          "total": 48
+        },
+        {
+          "label": "fine retained native tracks",
+          "count": 36
+        },
+        {
+          "label": "fine additional baseline misses recovered",
+          "count": 0,
+          "total": 15
+        },
+        {
+          "label": "combined experimental native recovery",
+          "count": 10,
+          "total": 48
+        },
+        {
+          "label": "combined retained native tracks",
+          "count": 106
+        },
+        {
+          "label": "combined additional baseline misses recovered",
+          "count": 0,
+          "total": 15
+        }
+      ]
+    },
+    {
+      "version": "0.38",
+      "status": "archived experiment; metric mapping pending",
+      "metrics": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-18T06:10:22.790224+00:00",
+  "tasks": [
+    {
+      "label": "v0.38 detector experiment",
+      "status": "completed",
+      "total": 7,
+      "successful": 6,
+      "failed": 1,
+      "running": 0
+    },
+    {
+      "label": "Historical image exports",
+      "status": "completed",
+      "total": 44,
+      "successful": 9,
+      "failed": 35,
+      "running": 0
+    }
+  ]
+}

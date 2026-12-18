@@ -2,6 +2,30 @@
   "schema": 1,
   "cases": [
     {
+      "id": "cmt0061",
+      "title": "CMT0061 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2002-06-16",
+      "path": "cases/cmt0061/summary.json",
+      "tags": [
+        "missed",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt0061/thumbs/00.webp"
+    },
+    {
+      "id": "cmt0179",
+      "title": "CMT0179 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2015-10-14",
+      "path": "cases/cmt0179/summary.json",
+      "tags": [
+        "missed",
+        "guided gate not passed"
+      ],
+      "thumbnail": "cases/cmt0179/thumbs/00.webp"
+    },
+    {
       "id": "cmt0240",
       "title": "CMT0240 \u00b7 Historical recovered comet",
       "category": "recovered",
@@ -27,6 +51,54 @@
       "thumbnail": "cases/cmt0323/thumbs/00.webp"
     },
     {
+      "id": "cmt0349",
+      "title": "CMT0349 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2010-12-06",
+      "path": "cases/cmt0349/summary.json",
+      "tags": [
+        "missed",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt0349/thumbs/00.webp"
+    },
+    {
+      "id": "cmt0380",
+      "title": "CMT0380 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2018-11-12",
+      "path": "cases/cmt0380/summary.json",
+      "tags": [
+        "missed",
+        "guided gate not passed"
+      ],
+      "thumbnail": "cases/cmt0380/thumbs/00.webp"
+    },
+    {
+      "id": "cmt0409",
+      "title": "CMT0409 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2020-08-02",
+      "path": "cases/cmt0409/summary.json",
+      "tags": [
+        "missed",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt0409/thumbs/00.webp"
+    },
+    {
+      "id": "cmt0612",
+      "title": "CMT0612 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2015-06-08",
+      "path": "cases/cmt0612/summary.json",
+      "tags": [
+        "missed",
+        "guided gate not passed"
+      ],
+      "thumbnail": "cases/cmt0612/thumbs/00.webp"
+    },
+    {
       "id": "cmt1294",
       "title": "CMT1294 \u00b7 Baseline recovered",
       "category": "recovered",
@@ -37,6 +109,42 @@
         "guided gate passed"
       ],
       "thumbnail": "cases/cmt1294/thumbs/00.webp"
+    },
+    {
+      "id": "cmt1368",
+      "title": "CMT1368 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2004-12-04",
+      "path": "cases/cmt1368/summary.json",
+      "tags": [
+        "missed",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt1368/thumbs/00.webp"
+    },
+    {
+      "id": "cmt1655",
+      "title": "CMT1655 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2018-06-09",
+      "path": "cases/cmt1655/summary.json",
+      "tags": [
+        "missed",
+        "guided gate passed"
+      ],
+      "thumbnail": "cases/cmt1655/thumbs/00.webp"
+    },
+    {
+      "id": "cmt1796",
+      "title": "CMT1796 \u00b7 Baseline missed",
+      "category": "missed",
+      "date": "2012-06-08",
+      "path": "cases/cmt1796/summary.json",
+      "tags": [
+        "missed",
+        "guided gate not passed"
+      ],
+      "thumbnail": "cases/cmt1796/thumbs/00.webp"
     },
     {
       "id": "cmt1998",
