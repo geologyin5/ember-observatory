@@ -63,3 +63,16 @@ for v,arm in {(r['version'],r['arm']) for r in sens['rows']}:
 for p in sens['paired']:
     assert p['both']+p['gained']+p['lost']+p['neither']==144
 print('Validated sensitivity strata and paired injection counts')
+
+# Confirm published atlas paths align with archive frame indices and arm totals.
+for c in catalog:
+    d=json.loads((Path('data')/c['path']).read_text())
+    points=d.get('reference',[])
+    assert d['width']>0 and d['height']>0
+    assert len({p['frame'] for p in points})==len(points)
+    for p in points:
+        assert 0<=p['frame']<len(d['frames']) and 0<=p['x']<d['width'] and 0<=p['y']<d['height']
+for a in evo['arms']:
+    matched={r['id'] for r in records if r['stages']['profile']}
+    assert len((matched-set(a['losses']))|set(a['gains']))==a['measured']
+print('Validated published atlas coordinate indices and experimental outcome counts')
